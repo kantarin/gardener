@@ -118,3 +118,26 @@ digest and a sealed file.
   or an interactive prompt.
 - Rotate/re-seal with a fresh passphrase if you suspect exposure; re-sealing is
   cheap (`seal_text.py open` then `seal` with the new passphrase).
+
+### History rewrite log
+
+**2026-12-14** — the branch `arena/8890eb78-gardener` was rewritten to drop a
+commit that had added the narrative as `texts/gardener-en.txt` (2,220 bytes,
+sha256 `7ec2e4fb…`). Squashed to a single commit on top of `1dce95c` and force
+pushed; local reflogs were expired and `git gc --prune=now` was run, so the blob
+is gone from this clone.
+
+Two caveats worth recording rather than glossing over:
+
+1. **GitHub still served the blob at the time of writing.** The branch no longer
+   references the old commit, but its objects linger server-side until GitHub
+   garbage-collects them. Check with:
+   `gh api "repos/kantarin/gardener/contents/texts/gardener-en.txt?ref=<old-sha>"`
+   — a `size` field means it is still fetchable; `404` means it is gone.
+2. **The text was already public**, and its digest and byte length were quoted in
+   this repository (`FINGERPRINT.md`) and in conversation. Treat it as disclosed
+   and never as a secret again. A rewrite limits future spread; it does not undo
+   past exposure (clones, forks, caches, archives, search engines).
+
+The general rule stands: **do not commit plaintext you intend to keep secret.**
+Seal it first, and let the repository hold only digests.
